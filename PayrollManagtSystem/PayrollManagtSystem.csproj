@@ -1,0 +1,20 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net9.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="8.0.8" />
+  </ItemGroup>
+
+  <!-- Try to terminate any running instance before build to avoid apphost.exe being locked -->
+  <Target Name="KillRunningProcess" BeforeTargets="BeforeBuild">
+    <Exec Command="taskkill /F /IM PayrollManagtSystem.exe /T" ContinueOnError="true" />
+  </Target>
+
+</Project>
